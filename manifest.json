@@ -1,0 +1,17 @@
+{
+  "name": "SyncStream",
+  "version": "0.1.0",
+  "description": "Public sample playback diagnostic only",
+  "providers": [
+    {
+      "id": "syncstream",
+      "name": "SyncStream Test",
+      "filename": "providers/syncstream.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true
+    }
+  ]
+}
