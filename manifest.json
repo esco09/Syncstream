@@ -1,17 +1,27 @@
 {
   "name": "SyncStream",
-  "version": "0.1.0",
-  "description": "Public sample playback diagnostic only",
-  "providers": [
+  "version": "0.1.1",
+  "scrapers": [
     {
       "id": "syncstream",
       "name": "SyncStream Test",
-      "filename": "providers/syncstream.js",
+      "description": "Public sample playback diagnostic only",
+      "version": "0.1.1",
+      "author": "SyncStream",
       "supportedTypes": [
         "movie",
         "tv"
       ],
-      "enabled": true
+      "filename": "providers/syncstream.js",
+      "enabled": true,
+      "formats": [
+        "mp4"
+      ],
+      "contentLanguage": [
+        "en"
+      ],
+      "limited": false,
+      "disabledPlatforms": []
     }
   ]
 }
