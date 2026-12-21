@@ -1,12 +1,13 @@
 {
   "name": "SyncStream",
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "description": "Private per-device playback URL configuration",
   "scrapers": [
     {
       "id": "syncstream",
-      "name": "SyncStream Test",
-      "description": "Public sample playback diagnostic only",
-      "version": "0.1.1",
+      "name": "SyncStream",
+      "description": "Configure authorized direct stream URLs locally in Nuvio",
+      "version": "0.2.0",
       "author": "SyncStream",
       "supportedTypes": [
         "movie",
@@ -14,8 +15,11 @@
       ],
       "filename": "providers/syncstream.js",
       "enabled": true,
+      "hasSettings": true,
       "formats": [
-        "mp4"
+        "mp4",
+        "mkv",
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
