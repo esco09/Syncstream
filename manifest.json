@@ -1,11 +1,11 @@
 {
-  "name": "SyncStream",
+  "name": "SyncStream Settings Test",
   "version": "0.2.0",
   "description": "Private per-device playback URL configuration",
   "scrapers": [
     {
-      "id": "syncstream",
-      "name": "SyncStream",
+      "id": "syncstream-settings-test",
+      "name": "SyncStream Settings Test",
       "description": "Configure authorized direct stream URLs locally in Nuvio",
       "version": "0.2.0",
       "author": "SyncStream",
