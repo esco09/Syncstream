@@ -1,12 +1,13 @@
 {
   "name": "SyncStream",
-  "version": "0.1.1",
+  "version": "0.3.0",
+  "description": "Multi-episode playback via local private Nuvio settings",
   "scrapers": [
     {
-      "id": "syncstream",
-      "name": "SyncStream Test",
-      "description": "Public sample playback diagnostic only",
-      "version": "0.1.1",
+      "id": "syncstream-multi-test",
+      "name": "SyncStream",
+      "description": "Multi-episode matching with locally configured direct playback links",
+      "version": "0.3.0",
       "author": "SyncStream",
       "supportedTypes": [
         "movie",
@@ -14,8 +15,11 @@
       ],
       "filename": "providers/syncstream.js",
       "enabled": true,
+      "hasSettings": true,
       "formats": [
-        "mp4"
+        "mp4",
+        "mkv",
+        "m3u8"
       ],
       "contentLanguage": [
         "en"
