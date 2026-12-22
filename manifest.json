@@ -1,13 +1,13 @@
 {
-  "name": "SyncStream Settings Test",
-  "version": "0.2.0",
-  "description": "Private per-device playback URL configuration",
+  "name": "SyncStream Multi-Episode Test",
+  "version": "0.3.0",
+  "description": "Test multiple locally configured, authorized direct playback URLs",
   "scrapers": [
     {
-      "id": "syncstream-settings-test",
-      "name": "SyncStream Settings Test",
-      "description": "Configure authorized direct stream URLs locally in Nuvio",
-      "version": "0.2.0",
+      "id": "syncstream-multi-test",
+      "name": "SyncStream Multi-Episode Test",
+      "description": "Multi-episode matching, local URLs, optional JSON index",
+      "version": "0.3.0",
       "author": "SyncStream",
       "supportedTypes": [
         "movie",
