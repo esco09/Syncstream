@@ -11,7 +11,8 @@ try { source = new URL(shareUrl); } catch { console.error('Invalid share URL.');
 if (source.protocol !== 'https:' || !allowedShare(source.hostname) || source.username || source.password) {
   console.error('Expected an HTTPS Sync.com share URL.'); process.exit(2);
 }
-const browser = await chromium.launch({headless:true});
+const manual = process.env.SYNC_MANUAL_TEST === '1';
+const browser = await chromium.launch({headless:!manual});
 const context = await browser.newContext({acceptDownloads:false});
 const page = await context.newPage();
 let captured = '';
@@ -31,6 +32,10 @@ context.on('page', (p) => { p.on('response', onResponse); });
 page.on('response', onResponse);
 try {
   await page.goto(shareUrl, {waitUntil:'domcontentloaded',timeout:45000});
+  if (manual) {
+    console.log('Browser opened. In the visible test browser, navigate: Arc 1 > Academy Days MKV > Open in browser.');
+    console.log('The test watches only for a playable video response. It will NOT print URLs or access tokens.');
+  } else {
   // SET 1 share page contains Arc 1; the MKV is inside that folder.
   const arc = page.getByText(/\bArc\s*1\b/i).first();
   await arc.waitFor({timeout:20000});
@@ -42,7 +47,8 @@ try {
   }
   const open = page.getByText(/open in browser/i).first();
   if (await open.count()) await open.click({timeout:10000});
-  const deadline = Date.now() + 25000;
+  }
+  const deadline = Date.now() + (manual ? 120000 : 25000);
   while (!captured && Date.now() < deadline) {
     for (const p of context.pages()) {
       if (isVideo(p.url())) { captured = p.url(); break; }
