@@ -32,7 +32,7 @@ page.on('response', onResponse);
 try {
   await page.goto(shareUrl, {waitUntil:'domcontentloaded',timeout:45000});
   // SET 1 share page contains Arc 1; the MKV is inside that folder.
-  const arc = page.getByText(/\\bArc\\s*1\\b/i).first();
+  const arc = page.getByText(/\bArc\s*1\b/i).first();
   await arc.waitFor({timeout:20000});
   await arc.dblclick({timeout:10000});
   if (fileName) {
