@@ -1,13 +1,13 @@
 {
   "name": "SyncStream",
-  "version": "0.3.0",
-  "description": "Multi-episode playback via local private Nuvio settings",
+  "version": "0.3.1",
+  "description": "Individual episode URL fields with backward-compatible multi-episode playback",
   "scrapers": [
     {
       "id": "syncstream-multi-test",
       "name": "SyncStream",
-      "description": "Multi-episode matching with locally configured direct playback links",
-      "version": "0.3.0",
+      "description": "Separate episode URL fields, with legacy combined links retained",
+      "version": "0.3.1",
       "author": "SyncStream",
       "supportedTypes": [
         "movie",
