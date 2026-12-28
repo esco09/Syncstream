@@ -1,0 +1,12 @@
+{
+  "name": "syncstream-resolver-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node resolve.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.58.0"
+  }
+}
