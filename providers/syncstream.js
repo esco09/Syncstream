@@ -1,21 +1,32 @@
-// SyncStream v0.3.0 — multi-episode local configuration.
+// SyncStream v0.3.1 — multi-episode local configuration.
 // No Sync.com access tokens or media URLs are committed to GitHub.
 // This build does not implement undocumented Sync.com signing APIs.
 
 function onSettings() {
-  return [
-    {type:'header',label:'Multi-episode configuration'},
-    {type:'info',label:'Set the TMDB ID once, then add multiple direct URLs. Nuvio stores this configuration locally. Automatic Sync.com folder discovery is not supported yet.'},
-    {type:'text',key:'tmdbId',label:'TMDB ID',placeholder:'317342',description:'The same TMDB ID for all configured episodes.'},
-    {type:'text',key:'episodeEntries',label:'Episode links',placeholder:'S01E01|https://... ; S01E02|https://...',description:'Separate entries with semicolons. Each entry uses S01E01|DIRECT_URL. Only enter authorized direct media URLs. Do not enter the Sync.com folder/page URL.'},
+  var fields = [
+    {type:'header',label:'SyncStream — episode-by-episode links'},
+    {type:'info',label:'Each episode has its own URL box. Paste a direct HTTPS video link only. Old combined episode entries are preserved below and still work.'},
+    {type:'text',key:'tmdbId',label:'TMDB ID',placeholder:'317342',description:'Rebuild of Naruto TMDB ID: 317342.'}
+  ];
+  for (var season = 1; season <= 2; season++) {
+    fields.push({type:'header',label:'Season ' + season + ' — individual episodes'});
+    for (var episode = 1; episode <= 30; episode++) {
+      var code = 'S' + ('0'+season).slice(-2) + 'E' + ('0'+episode).slice(-2);
+      fields.push({type:'text',key:'url_' + code,label:code + ' — direct playback URL',placeholder:'https://...',description:'Paste this episode\'s direct HTTPS video URL. Leave empty if unused.'});
+    }
+  }
+  fields.push(
+    {type:'header',label:'Existing links — kept for compatibility'},
+    {type:'text',key:'episodeEntries',label:'Existing combined episode links',placeholder:'S01E01|https://... ; S01E02|https://...',description:'Old links continue to work. New individual episode fields take priority. Do not clear this until you have verified each new link.'},
     {type:'header',label:'Optional remote index'},
-    {type:'text',key:'indexUrl',label:'JSON episode index URL (optional)',placeholder:'https://your-private-endpoint.example/episodes.json',description:'Advanced: HTTPS endpoint returning an episodes array. This URL must not expose a public credential; do not use a public GitHub file with signed URLs.'},
-    {type:'header',label:'Legacy single episode (optional)'},
+    {type:'text',key:'indexUrl',label:'JSON episode index URL (optional)',placeholder:'https://your-private-endpoint.example/episodes.json',description:'Advanced: HTTPS endpoint returning an episodes array. Never expose private tokens publicly.'},
+    {type:'header',label:'Legacy single episode'},
     {type:'text',key:'season',label:'Legacy season',placeholder:'1'},
     {type:'text',key:'episode',label:'Legacy episode',placeholder:'1'},
-    {type:'text',key:'directUrl',label:'Legacy direct playback URL',placeholder:'https://...',description:'For compatibility with the v0.2.0 single-episode configuration. Stored only in this version.'},
+    {type:'text',key:'directUrl',label:'Legacy direct playback URL',placeholder:'https://...'},
     {type:'toggle',key:'enableConfiguredStream',label:'Enable configured streams',defaultValue:true}
-  ];
+  );
+  return fields;
 }
 
 function validUrl(value) {
@@ -55,7 +66,8 @@ function getStreams(tmdbId, mediaType, season, episode) {
   if (mediaType !== 'tv') return Promise.resolve([]);
   var key = Number(season) + ':' + Number(episode);
   var lookup = extractEntries(s.episodeEntries);
-  var url = lookup[key] || '';
+  var code = 'S' + ('0' + season).slice(-2) + 'E' + ('0' + episode).slice(-2);
+  var url = String(s['url_' + code] || '').trim() || lookup[key] || '';
   if (!url && Number(s.season) === Number(season) && Number(s.episode) === Number(episode)) url = String(s.directUrl || '').trim();
   var indexUrl = String(s.indexUrl || '').trim();
   function makeResult(link) {
