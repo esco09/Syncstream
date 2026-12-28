@@ -1,4 +1,4 @@
-// SyncStream v0.3.1 — multi-episode local configuration.
+// SyncStream v0.3.2 — multi-episode local configuration.
 // No Sync.com access tokens or media URLs are committed to GitHub.
 // This build does not implement undocumented Sync.com signing APIs.
 
@@ -8,9 +8,10 @@ function onSettings() {
     {type:'info',label:'Each episode has its own URL box. Paste a direct HTTPS video link only. Old combined episode entries are preserved below and still work.'},
     {type:'text',key:'tmdbId',label:'TMDB ID',placeholder:'317342',description:'Rebuild of Naruto TMDB ID: 317342.'}
   ];
-  for (var season = 1; season <= 2; season++) {
+  var episodeCounts = [17, 5, 3, 23, 19, 1, 4, 2];
+  for (var season = 1; season <= episodeCounts.length; season++) {
     fields.push({type:'header',label:'Season ' + season + ' — individual episodes'});
-    for (var episode = 1; episode <= 30; episode++) {
+    for (var episode = 1; episode <= episodeCounts[season - 1]; episode++) {
       var code = 'S' + ('0'+season).slice(-2) + 'E' + ('0'+episode).slice(-2);
       fields.push({type:'text',key:'url_' + code,label:code + ' — direct playback URL',placeholder:'https://...',description:'Paste this episode\'s direct HTTPS video URL. Leave empty if unused.'});
     }
