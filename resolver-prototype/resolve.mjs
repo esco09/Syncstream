@@ -31,10 +31,14 @@ context.on('page', (p) => { p.on('response', onResponse); });
 page.on('response', onResponse);
 try {
   await page.goto(shareUrl, {waitUntil:'domcontentloaded',timeout:45000});
+  // SET 1 share page contains Arc 1; the MKV is inside that folder.
+  const arc = page.getByText(/\\bArc\\s*1\\b/i).first();
+  await arc.waitFor({timeout:20000});
+  await arc.dblclick({timeout:10000});
   if (fileName) {
     const target = page.getByText(fileName,{exact:false}).first();
-    await target.waitFor({timeout:15000});
-    await target.click();
+    await target.waitFor({timeout:20000});
+    await target.dblclick({timeout:10000});
   }
   const open = page.getByText(/open in browser/i).first();
   if (await open.count()) await open.click({timeout:10000});
